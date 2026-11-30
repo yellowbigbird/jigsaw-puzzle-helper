@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8f2">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self'; connect-src 'self'">
+  <title>拼图有方 · 拼图助手</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#physical"><span class="brand-mark">✣</span><span>拼图有方<small>PIECE BY PIECE</small></span></a>
+    <div class="sidebar-label">你的拼图工具箱</div>
+    <nav aria-label="主导航">
+      <button data-page="physical" class="nav-item active"><span>◈</span> 实体拼图 <i>01</i></button>
+      <button data-page="sliding" class="nav-item"><span>▦</span> 滑块拼图 <i>02</i></button>
+      <button data-page="history" class="nav-item"><span>◷</span> 我的记录 <i id="history-count">0</i></button>
+    </nav>
+    <div class="sidebar-note"><span class="tiny-spark">✧</span><strong>享受每一块的发现</strong><p>遇到卡点时，让我们帮你<br>找到下一步。</p><div class="privacy-badge"><b></b> 离线运行 · 照片留在本机</div></div>
+    <div class="sidebar-bottom">MADE FOR YOUR NEXT AHA.</div>
+  </aside>
+  <div class="mobile-brand"><span class="brand-mark">✣</span><b>拼图有方</b><span class="local-pill"><b></b> 本地处理</span></div>
+  <main>
+    <header class="topbar"><span>一点耐心，一点灵感。</span><span class="local-pill"><b></b> 本地处理，安心拼图</span></header>
+    <section id="physical" class="page">
+      <div class="page-heading"><div><div class="eyebrow">YOUR LITTLE PUZZLE COMPANION</div><h1>每一块，都有它的位置<span>。</span></h1><p>给散落的灵感，找一个正确的归宿。</p></div><div class="heading-art" aria-hidden="true"><span>✣</span><i>✧</i></div></div>
+      <div class="mode-banner"><div class="round-icon">◈</div><div><h2>实体拼图助手</h2><p>一张参考图，一张散片照，发现下一块的位置。</p></div><button id="demo" class="tag">试用示例 ↗</button></div>
+      <div class="workflow"><span class="current"><b>1</b> 导入照片</span><i></i><span id="step2"><b>2</b> 选取拼图块</span><i></i><span id="step3"><b>3</b> 查看位置</span></div>
+      <div class="upload-grid">
+        <article class="card upload-card"><div class="card-heading"><h3><span class="number-label">01</span> 完整参考图</h3><button id="crop-reference" class="text-button" hidden>裁剪</button></div><button id="reference-upload" class="drop-zone"><span class="upload-symbol">▧<i>+</i></span><strong>导入完整拼图图片</strong><span>盒面图片 / 完成图，尽量正面拍摄</span><small>点击拍照或从相册选择</small></button><div class="photo-preview" id="reference-preview" hidden><img id="reference-image" alt="完整拼图参考图"><button class="image-change" id="change-reference">更换图片 ↗</button></div><div class="card-foot"><span class="dot teal"></span> 裁掉边框和文字，匹配会更准确</div></article>
+        <article class="card upload-card"><div class="card-heading"><h3><span class="number-label">02</span> 待拼的散片</h3><button id="crop-pieces" class="text-button" hidden>手动选块</button></div><button id="pieces-upload" class="drop-zone warm"><span class="upload-symbol piece-symbol">✣<i>+</i></span><strong>拍摄你的拼图散片</strong><span>单块或多块，平铺在纯色背景上</span><small>散片分开放置，避免重叠</small></button><div class="photo-preview" id="pieces-preview" hidden><img id="pieces-image" alt="待识别的拼图散片"><button class="image-change" id="change-pieces">更换图片 ↗</button></div><div class="card-foot"><span class="dot orange"></span> 光线均匀，避免阴影和反光</div></article>
+      </div>
+      <div id="pieces-panel" class="card pieces-panel" hidden><div class="card-heading"><h3>选择一块，开始寻找 <span id="piece-count" class="count-badge"></span></h3><button id="resegment" class="text-button">重新识别</button></div><div class="threshold-row"><label for="threshold">背景分离强度</label><input id="threshold" type="range" min="20" max="110" value="45"><output id="threshold-value">45</output></div><div id="piece-list" class="piece-list"></div><div id="edge-picker" class="edge-picker" hidden><span class="edge-picker-label">对照上面选中的小图：这块有平直的边吗？（边缘块可勾选 1 条，角块可勾选 2 条相邻的边）</span><div class="edge-buttons"><button type="button" class="edge-toggle" data-edge="top" aria-pressed="false">上边是直边</button><button type="button" class="edge-toggle" data-edge="right" aria-pressed="false">右边是直边</button><button type="button" class="edge-toggle" data-edge="bottom" aria-pressed="false">下边是直边</button><button type="button" class="edge-toggle" data-edge="left" aria-pressed="false">左边是直边</button></div></div><p class="fine-print">自动分离适用于纯色背景；缺失或粘连时，使用照片右上角的「手动选块」。最多显示 60 块。</p></div>
+      <div class="action-row"><div class="action-hint"><span>✧</span><p id="physical-hint">准备好两张照片，就可以开始了<small>支持相册导入，也可以直接拍照</small></p></div><button id="match-button" class="button primary" disabled>寻找拼图位置 <span>↗</span></button></div>
+      <div id="match-progress" class="progress-card" hidden><span class="spinner"></span><div><strong id="progress-title">正在寻找相似位置…</strong><p id="progress-text">在手机本地比对颜色、比例与旋转方向</p></div><button id="cancel-match" class="text-button">取消</button></div>
+      <section id="match-results" class="card results-card" hidden><div class="card-heading"><h3>这块拼图，可能在这里</h3><span class="tag">候选位置</span></div><div class="result-layout"><div class="result-map"><img id="result-image" alt="参考图上的匹配位置"><div id="result-marker"><span>1</span></div></div><div><div id="candidate-list"></div><p id="match-caveat" class="result-note">相似度仅表示颜色匹配程度，不是准确率。请结合实物核对；重复图案、透视和光照会影响结果。</p></div></div></section>
+      <div class="tips-grid"><article><span>☀</span><div><h3>好照片，好线索</h3><p>正面拍摄、自然光、纯色背景。让图案清楚，也让匹配更轻松。</p></div></article><article><span>⌁</span><div><h3>从一块开始</h3><p>先找颜色和纹理鲜明的拼图块；大面积纯色区域建议手动核对。</p></div></article><article><span>♡</span><div><h3>保留拼图的乐趣</h3><p>我们给一点小提示，把亲手拼好的成就感留给你。</p></div></article></div>
+    </section>
+    <section id="sliding" class="page" hidden>
+      <div class="page-heading"><div><div class="eyebrow">ONE MOVE CLOSER</div><h1>把思路，一步步理顺<span>。</span></h1><p>输入当前排列，让下一步变得清晰。</p></div></div>
+      <div class="sliding-layout"><article class="card board-card"><div class="card-heading"><h3>我的滑块拼图</h3><div class="segmented"><button data-size="3" class="selected">3 × 3</button><button data-size="4">4 × 4</button></div></div><div id="board" class="board" aria-label="滑块拼图，点击空位旁的方块移动"></div><div class="board-meta"><span id="board-status">可解局面</span><span id="move-counter">已移动 0 步</span></div><div class="board-actions"><button id="shuffle" class="button secondary">⤨ 随机打乱</button><button id="edit-board" class="button secondary">▦ 输入排列</button><button id="sliding-photo" class="icon-button" aria-label="导入滑块背景图片">▧</button></div><button id="remove-sliding-photo" class="text-button" hidden>移除背景图片</button></article><div class="solve-side"><article class="card solve-card"><span class="solve-spark">✧</span><h2>卡住了？来一点提示。</h2><p>自动判断有无解，寻找还原步骤。<br>你可以跟着走，也可以自动演示。</p><button id="solve" class="button primary">计算解法 <span>→</span></button><div id="solve-status" role="status"></div><button id="cancel-solve" class="text-button" hidden>取消计算</button></article><article id="solution" class="card solution-card" hidden><div class="card-heading"><h3>还原路线</h3><span id="solution-count" class="tag"></span></div><div id="solution-steps" class="solution-steps"></div><div class="solution-actions"><button id="previous-step" class="button secondary">上一步</button><button id="next-step" class="button primary">下一步 →</button></div><button id="autoplay" class="text-button">▶ 自动演示</button></article><p class="fine-print">3×3 支持任意可解局面。4×4 深度乱序可能超过本机计算限额，可取消或调整局面后重试。图片模式的编号对应原图位置，右下角为空位。</p></div></div>
+    </section>
+    <section id="history" class="page" hidden><div class="page-heading"><div><div class="eyebrow">LITTLE MOMENTS OF PROGRESS</div><h1>每一步，都算数<span>。</span></h1><p>回看在这里找到的拼图线索。</p></div><button id="clear-history" class="text-button danger">清空记录</button></div><div id="history-list"></div></section>
+    <footer>一块一块，慢慢来。<span>拼图有方 v1.0 · 离线版</span></footer>
+  </main>
+  <nav class="bottom-nav" aria-label="手机主导航"><button class="active" data-page="physical"><span>◈</span>实体拼图</button><button data-page="sliding"><span>▦</span>滑块拼图</button><button data-page="history"><span>◷</span>我的记录</button></nav>
+  <input id="file-input" type="file" accept="image/*" hidden>
+  <dialog id="crop-dialog"><div class="dialog-heading"><h2 id="crop-title">框选拼图块</h2><button id="close-crop" class="icon-button" aria-label="关闭裁剪">×</button></div><p>在图片上拖动，框住需要的区域。</p><div id="crop-area"><img id="crop-image" alt="拖动框选裁剪区域"><div id="crop-selection" hidden></div></div><div class="dialog-actions"><button id="confirm-crop" class="button primary" disabled>确认选区</button></div></dialog>
+  <dialog id="edit-dialog"><div class="dialog-heading"><h2>输入当前排列</h2><button id="close-edit" class="icon-button" aria-label="关闭编辑">×</button></div><p>从左到右、从上到下输入数字，用空格或逗号分隔，<b>0 代表空位</b>。</p><label for="board-input">当前拼图数字</label><textarea id="board-input" rows="4" inputmode="numeric"></textarea><p id="edit-error" class="error-text" role="alert"></p><div class="dialog-actions"><button id="apply-board" class="button primary">应用排列</button></div></dialog>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
